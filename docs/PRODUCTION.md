@@ -13,7 +13,7 @@ sequenceDiagram
   A2->>A0: Display checkout SmartARC
   A3->>A2: Review and approve in Smartbook
   A1->>A2: Read authenticated status
-  A2->>A1: Succeeded; fee and net amounts
+  A2->>A1: Succeeded with fee and net amounts
   A1->>A0: Fulfill the order once
 ```
 

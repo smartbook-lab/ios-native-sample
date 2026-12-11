@@ -111,7 +111,7 @@ sequenceDiagram
   A2->>A3: Choose optional shared fields
   A3->>A2: Approve in Smartbook
   A2->>A1: Return one-use code
-  A1->>A2: Exchange code; read userinfo
+  A1->>A2: Exchange code and read userinfo
   A1->>A0: Create your session
 ```
 
@@ -196,7 +196,7 @@ sequenceDiagram
   A2->>A0: Display checkout SmartARC
   A3->>A2: Review and approve in Smartbook
   A1->>A2: Read authenticated status
-  A2->>A1: Succeeded; fee and net amounts
+  A2->>A1: Succeeded with fee and net amounts
   A1->>A0: Fulfill the order once
 ```
 

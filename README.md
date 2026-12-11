@@ -74,7 +74,7 @@ sequenceDiagram
   A2->>A3: Choose optional shared fields
   A3->>A2: Approve in Smartbook
   A2->>A1: Return one-use code
-  A1->>A2: Exchange code; read userinfo
+  A1->>A2: Exchange code and read userinfo
   A1->>A0: Create your session
 ```
 
