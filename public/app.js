@@ -1,0 +1,8 @@
+let csrf='',paymentId='';
+const result=document.querySelector('#result'),checkout=document.querySelector('#checkout'),status=document.querySelector('#status'),logout=document.querySelector('#logout'),arc=document.querySelector('#arc');
+async function call(path,body){const response=await fetch(path,{credentials:'same-origin',cache:'no-store',method:body===undefined?'GET':'POST',headers:{Accept:'application/json',...(body===undefined?{}:{'Content-Type':'application/json','x-csrf-token':csrf})},...(body===undefined?{}:{body:JSON.stringify(body)})});const data=await response.json();if(!response.ok)throw Error(data.error || 'Request failed');return data;}
+async function run(action){try{result.textContent='Loading…';const data=await action();result.textContent=JSON.stringify(data,null,2);if(data.payment_id){paymentId=data.payment_id;status.disabled=false;}if(data.qr_data_url&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.qr_data_url)){arc.src=data.qr_data_url;arc.hidden=false;}}catch(error){result.textContent=error.message;}}
+call('/api/me').then(data=>{csrf=data.csrf_token;document.querySelector('#identity').textContent=`Signed in · ${data.user.name||data.user.sub} · ${data.mode.toUpperCase()}`;checkout.disabled=false;logout.disabled=false;}).catch(()=>{document.querySelector('#identity').textContent='Sign in to begin.';});
+checkout.addEventListener('click',()=>run(()=>call('/api/checkout',{})));
+status.addEventListener('click',()=>run(()=>call('/api/payments/'+encodeURIComponent(paymentId))));
+logout.addEventListener('click',()=>run(async()=>{const data=await call('/api/logout',{});window.location.assign('/');return data;}));

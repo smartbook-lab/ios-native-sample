@@ -1,0 +1,28 @@
+{
+  "name": "smartbook-ios-native-sample",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env backend/server.mjs",
+    "test": "node --test backend/*.test.mjs",
+    "wallet:report": "node --env-file=.env scripts/wallet-report.mjs",
+    "test:integration": "node scripts/test-integration.mjs"
+  },
+  "dependencies": {
+    "@smartbook/auth": "0.1.0",
+    "@smartbook/smarteepay": "0.1.0",
+    "redis": "6.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smartbook-social/ios-native-sample.git"
+  },
+  "homepage": "https://github.com/smartbook-social/ios-native-sample#readme",
+  "bugs": {
+    "url": "https://github.com/smartbook-social/ios-native-sample/issues"
+  }
+}

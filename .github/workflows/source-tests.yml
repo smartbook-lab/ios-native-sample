@@ -1,0 +1,16 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check backend/server.mjs
+      - run: npm test
+# After SDK publication, generate a registry-backed lockfile and add npm ci,
+# target framework builds and native-device CI for this repository.
