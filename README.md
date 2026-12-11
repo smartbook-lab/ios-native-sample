@@ -4,17 +4,18 @@ Sign in with Smartbook and Pay with SmarteePay using a standalone Node backend. 
 
 ## Start here: clone to run
 
-**[Complete setup guide →](docs/SETUP.md)** — prerequisites, SDK installation before npm publication, two app registrations, a complete annotated `.env`, exact callbacks, platform configuration, run/build commands, smoke tests and troubleshooting.
+**[Complete setup guide →](docs/SETUP.md)** — prerequisites, direct npm installation, two app registrations, a complete annotated `.env`, exact callbacks, platform configuration, run/build commands, smoke tests and troubleshooting.
 
 ```sh
 git clone --branch develop --single-branch https://github.com/smartbook-social/ios-native-sample.git
 cd ios-native-sample
-# Continue at docs/SETUP.md, step 3, before running npm install.
+npm install
+# Continue at docs/SETUP.md for app registration and .env configuration.
 ```
 
 Requires Node.js 22+ (24 recommended), npm, a Smartbook developer account with separate console 2FA, and two sandbox apps: one for auth and one for SmarteePay. macOS, Xcode with the iOS platform/Simulator installed, and XcodeGen. The app targets iOS 16+. Select a signing team for a physical device.
 
-The SDK source repositories are [sdk-auth](https://github.com/mjaytech/sdk-auth/tree/develop) and [sdk-smarteepay](https://github.com/mjaytech/sdk-smarteepay/tree/develop). Until version 0.1.0 is published to npm, use the tarball installation commands in the setup guide. No internal Smartbook server checkout is needed.
+The SDK source repositories are [sdk-auth](https://github.com/mjaytech/sdk-auth/tree/develop) and [sdk-smarteepay](https://github.com/mjaytech/sdk-smarteepay/tree/develop). Both SDKs are published as version 0.1.0; npm install fetches them directly. The setup guide also documents optional local source testing. No internal Smartbook server checkout is needed.
 
 ## Run after configuration
 

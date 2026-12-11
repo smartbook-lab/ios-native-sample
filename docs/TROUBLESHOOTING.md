@@ -4,7 +4,7 @@ Start with [clone-to-run setup](SETUP.md) for installation, app registration and
 
 | Symptom | Check / recovery |
 | --- | --- |
-| npm cannot find @smartbook/auth or @smartbook/smarteepay | Version 0.1.0 has not been published yet. Install the distribution's tarballs with npm; after publication use registry versions. |
+| npm cannot find @smartbook/auth or @smartbook/smarteepay | Version 0.1.0 is public. Check npm config get registry, connectivity and scope overrides; use https://registry.npmjs.org/. |
 | API unavailable / 500 / 503 | Verify the configured Smartbook developer APIs are reachable; inspect a sanitized request ID. The portal never falls back to a mock identity server. |
 | Invalid configuration before request | Check mode-specific app ID/secret, HTTPS URL, exact origin without /v1, and explicit local sandbox opt-in. |
 | 401 after login or restart | Session expired, state/cookie did not round-trip, or mode/credential version changed. Restart login. Production replicas must share Redis. |

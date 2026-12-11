@@ -20,7 +20,19 @@ Keep this directory open in your editor. Subsequent sample commands run here unl
 
 ## 3. Install the two SDKs and sample dependencies
 
-The packages are `@smartbook/auth` and `@smartbook/smarteepay`. Version 0.1.0 is prepared for publication; the current source-based installation does not require an npm release. Build tarballs from the SDK repositories in sibling directories:
+Install the published SDKs and the sample's other dependencies directly from npm. Run in the sample directory:
+
+```sh
+npm install
+npm ls @smartbook/auth @smartbook/smarteepay
+# Expected SDK versions: 0.1.0
+```
+
+The sample's package.json pins `@smartbook/auth` and `@smartbook/smarteepay` to version 0.1.0. No tarballs or SDK source clones are needed. `npm install` generates a lockfile; commit and review a registry-backed lockfile before switching deployment/CI to `npm ci`. No app secrets are needed for installation.
+
+### Optional: testing SDK source changes
+
+Only use this path if you are modifying the SDKs themselves. Normal sample setup uses `npm install` above. You can build local tarballs from the SDK `develop` branches:
 
 ```sh
 # Starting in ios-native-sample:
@@ -36,9 +48,7 @@ npm install --no-save --package-lock=false ../smartbook-auth-0.1.0.tgz ../smartb
 npm ls @smartbook/auth @smartbook/smarteepay
 ```
 
-`npm pack` builds and tests each SDK and writes its tarball to the parent directory. The sample install command also installs the other dependencies declared in `package.json`. If the SDK folders already exist, use those checkouts and confirm they are on `develop` instead of cloning over them. No SDK app secrets are needed for installation.
-
-After the packages are published to npm, a clean clone can use `npm install` instead. Do not run `npm ci` until you have generated and committed a registry-backed lockfile. Do not commit absolute local tarball paths into a lockfile.
+Keep local tarball paths out of a published sample lockfile. Return to registry versions for a normal deployment.
 
 ## 4. Create two sandbox apps in the console
 
@@ -140,7 +150,7 @@ To test live payments, create a **new pair of live apps**, use their separate `s
 
 ## If something fails
 
-- **npm 404 for SDKs:** use the two local tarballs in step 3; do not use an unpublished registry version.
+- **npm 404 for SDKs:** verify `npm config get registry` is `https://registry.npmjs.org/`, check for an @smartbook scope override or a stale registry mirror, and retry `npm view @smartbook/auth@0.1.0 version`. Both SDKs are public.
 - **Backend exits immediately:** replace every REPLACE value, generate a 32+ character SESSION_SECRET, keep app modes consistent, and check `npm ls` for both SDKs. With production mode, configure Redis.
 - **Cannot connect / port in use:** confirm the backend is running on 3001; Next/Nuxt use 3000 and Vite uses 5173. Stop the other sample or local developer console (which may also use 3001), or update both the port and proxy. Do not point Smartbook URLs at these ports.
 - **Redirect/state/CSRF error:** check PUBLIC_ORIGIN and the exact registered /callback. Keep the same hostname and browser profile. Restart login after a failed/expired flow; do not reuse an authorization code. Shared instances require Redis.

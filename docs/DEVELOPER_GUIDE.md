@@ -21,11 +21,11 @@ Use a general Smartbook account. Enter its email on the developer portal, scan t
 
 Create a project/app in sandbox mode for development. Save its one-time app secret on your backend. Sandbox mock wallets are app-isolated and do not move real money. A live app requires the receiving-wallet owner to approve it in Smartbook. The developer and wallet owner may be different people.
 
-The npm release candidate contains two packages: @smartbook/auth and @smartbook/smarteepay. They are prepared for publication; until the scope owner publishes version 0.1.0, install the generated tarballs with npm. The browser and mobile app must never receive the app secret.
+The published npm SDKs are @smartbook/auth@0.1.0 and @smartbook/smarteepay@0.1.0. Install them directly from npm; no tarballs are required. The browser and mobile app must never receive the app secret.
 
 ```sh
 npm install @smartbook/auth @smartbook/smarteepay
-# Before publication, run in each SDK repository:
+# Optional local SDK source testing:
 npm pack
 # Install the resulting .tgz in your application with npm install /path/to/package.tgz
 ```
