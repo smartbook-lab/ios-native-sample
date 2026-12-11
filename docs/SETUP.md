@@ -37,8 +37,8 @@ Only use this path if you are modifying the SDKs themselves. Normal sample setup
 ```sh
 # Starting in ios-native-sample:
 cd ..
-git clone --branch develop --single-branch https://github.com/mjaytech/sdk-auth.git
-git clone --branch develop --single-branch https://github.com/mjaytech/sdk-smarteepay.git
+git clone --branch develop --single-branch https://github.com/smartbook-lab/sdk-auth.git
+git clone --branch develop --single-branch https://github.com/smartbook-lab/sdk-smarteepay.git
 cd sdk-auth
 npm ci
 npm pack --pack-destination ..
