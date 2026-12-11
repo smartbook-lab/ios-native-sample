@@ -1,5 +1,7 @@
 # Troubleshooting
 
+Start with [clone-to-run setup](SETUP.md) for installation, app registration and .env values.
+
 | Symptom | Check / recovery |
 | --- | --- |
 | npm cannot find @smartbook/auth or @smartbook/smarteepay | Version 0.1.0 has not been published yet. Install the distribution's tarballs with npm; after publication use registry versions. |

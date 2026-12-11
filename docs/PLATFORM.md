@@ -1,5 +1,7 @@
 # iOS native / SwiftUI setup
 
+Start with [clone-to-run setup](SETUP.md) for installation, app registration and .env values.
+
 AuthenticationServices, CryptoKit and Keychain with a server SDK backend.
 
 ```sh

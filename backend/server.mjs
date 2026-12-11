@@ -28,7 +28,7 @@ if (
 const origin = publicOrigin.origin,
   mode = process.env.SMARTBOOK_MODE || 'sandbox';
 const options = {
-  baseUrl: process.env.SMARTBOOK_API_URL || 'http://localhost:3000',
+  baseUrl: process.env.SMARTBOOK_API_URL || 'https://developers.smartbook.social',
   appId: process.env.SMARTBOOK_AUTH_APP_ID,
   secret: process.env.SMARTBOOK_AUTH_APP_SECRET,
   mode,
@@ -127,7 +127,7 @@ function csrf(req, s) {
 }
 async function beginLogin(res, mobileId) {
   const request = await createAuthorizationRequest({
-    portalUrl: process.env.SMARTBOOK_PORTAL_URL || 'http://localhost:3000',
+    portalUrl: process.env.SMARTBOOK_PORTAL_URL || 'https://developers.smartbook.social',
     appId: options.appId,
     redirectUri,
     mode,
