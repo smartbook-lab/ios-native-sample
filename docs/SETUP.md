@@ -25,10 +25,10 @@ Install the published SDKs and the sample's other dependencies directly from npm
 ```sh
 npm install
 npm ls @smartbook/auth @smartbook/smarteepay
-# Expected SDK versions: 0.1.0
+# Expected SDK versions: 0.1.1
 ```
 
-The sample's package.json pins `@smartbook/auth` and `@smartbook/smarteepay` to version 0.1.0. No tarballs or SDK source clones are needed. `npm install` generates a lockfile; commit and review a registry-backed lockfile before switching deployment/CI to `npm ci`. No app secrets are needed for installation.
+The sample's package.json pins `@smartbook/auth` and `@smartbook/smarteepay` to version 0.1.1. No tarballs or SDK source clones are needed. `npm install` generates a lockfile; commit and review a registry-backed lockfile before switching deployment/CI to `npm ci`. No app secrets are needed for installation.
 
 ### Optional: testing SDK source changes
 
@@ -40,11 +40,13 @@ cd ..
 git clone --branch develop --single-branch https://github.com/mjaytech/sdk-auth.git
 git clone --branch develop --single-branch https://github.com/mjaytech/sdk-smarteepay.git
 cd sdk-auth
+npm ci
 npm pack --pack-destination ..
 cd ../sdk-smarteepay
+npm ci
 npm pack --pack-destination ..
 cd ../ios-native-sample
-npm install --no-save --package-lock=false ../smartbook-auth-0.1.0.tgz ../smartbook-smarteepay-0.1.0.tgz
+npm install --no-save --package-lock=false ../smartbook-auth-0.1.1.tgz ../smartbook-smarteepay-0.1.1.tgz
 npm ls @smartbook/auth @smartbook/smarteepay
 ```
 
@@ -150,7 +152,7 @@ To test live payments, create a **new pair of live apps**, use their separate `s
 
 ## If something fails
 
-- **npm 404 for SDKs:** verify `npm config get registry` is `https://registry.npmjs.org/`, check for an @smartbook scope override or a stale registry mirror, and retry `npm view @smartbook/auth@0.1.0 version`. Both SDKs are public.
+- **npm 404 for SDKs:** verify `npm config get registry` is `https://registry.npmjs.org/`, check for an @smartbook scope override or a stale registry mirror, and retry `npm view @smartbook/auth@0.1.1 version`. Both SDKs are public.
 - **Backend exits immediately:** replace every REPLACE value, generate a 32+ character SESSION_SECRET, keep app modes consistent, and check `npm ls` for both SDKs. With production mode, configure Redis.
 - **Cannot connect / port in use:** confirm the backend is running on 3001; Next/Nuxt use 3000 and Vite uses 5173. Stop the other sample or local developer console (which may also use 3001), or update both the port and proxy. Do not point Smartbook URLs at these ports.
 - **Redirect/state/CSRF error:** check PUBLIC_ORIGIN and the exact registered /callback. Keep the same hostname and browser profile. Restart login after a failed/expired flow; do not reuse an authorization code. Shared instances require Redis.

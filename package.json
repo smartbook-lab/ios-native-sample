@@ -13,8 +13,8 @@
     "test:integration": "node scripts/test-integration.mjs"
   },
   "dependencies": {
-    "@smartbook/auth": "0.1.0",
-    "@smartbook/smarteepay": "0.1.0",
+    "@smartbook/auth": "0.1.1",
+    "@smartbook/smarteepay": "0.1.1",
     "redis": "6.4.0"
   },
   "repository": {
